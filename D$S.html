@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+  //1             
+//      function add(a, b) {
+//   return a + b;
+// }
+// console.log(add(2, 3)); // 5  
+
+//2
+// const add = function(a, b) {
+  // return a + b;
+// };
+
+// console.log(add(10, 5)); // 15
+
+//3
+// const add = (a, b) => a + b;
+
+// console.log(add(1, 2)); // 3
+
+
+//4
+
+const nums = [1, 2, 3];
+
+const doubled = nums.map(function(n) {
+  return n * 2;
+});
+
+console.log(doubled); // [2, 4, 6]
+
+//5
+const user = {
+  name: "Alex",
+  greet: function() {
+    return this.name + " says Hello, " + this.name + "!";
+  }
+};
+
+console.log(user.greet()); // Alex says Hello, Alex!
+ 
+
+//6
+
+const factorial = function fact(n) {
+  if (n <= 1) return 1;
+  return n * fact(n - 1);
+};
+
+console.log(factorial(4)); // 24
+
+//7
+const square = x => x * x;
+
+console.log(square(5)); // 25
+
+
+//8
+
+const nums = [5, 12, 8, 20];
+
+const big = nums.filter(n => n > 10);
+
+console.log(big); // [12, 20]
+
+//9
+const calc = {
+  a: 3,
+  b: 4,
+  add() { return this.a + this.b; }
+};
+
+console.log(calc.add()); // 7
+
+//10
+
+const arr = [1, 2, 3, 4];
+
+const total = arr.reduce(function(acc, n) {
+  return acc + n;
+}, 0);
+
+console.log(total); // 10  
+
+//11
+
+function makeMultiplier(factor) {
+  return function(x) {
+    return x * factor;
+  };
+}
+
+const double = makeMultiplier(2);
+console.log(double(5)); // 10
+
+
+
+    </script>
+</body>
+</html>

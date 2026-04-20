@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //1
+
+        function makeCounter() {
+  let count = 0;
+
+  return function() {
+    count++;
+    return count;
+  };
+}
+
+const counter = makeCounter();
+console.log(counter()); // 1
+console.log(counter()); // 2
+
+
+//2
+sayHi(); // Called before definition!
+
+function sayHi() {
+  console.log("Hi");
+}
+
+
+//3
+
+let x = "global";
+
+function test() {
+  let x = "local";
+
+  console.log(x); // local
+}
+
+test();
+console.log(x); // global
+
+
+//4
+
+function outer() {
+  const msg = "from outer";
+
+  function inner() {
+    console.log(msg);
+  }
+
+  inner();
+}
+
+outer(); // "from outer"
+
+//5
+
+function createSecret(secret) {
+  return function() {
+    return secret;
+  };
+}
+
+const getSecret = createSecret("password123");
+console.log(getSecret()); // "password123"
+
+
+//6
+
+{
+  let blockOnly = "inside";
+  console.log(blockOnly); // "inside"
+}
+
+console.log(typeof blockOnly); // "undefined"
+
+//7
+
+const fns = [];
+
+for (let i = 0; i < 3; i++) {
+  fns.push(() => console.log(i));
+}
+
+fns[0](); fns[1](); fns[2](); // 0, 1, 2
+
+//8
+
+function level1() {
+  const x = "outer";
+
+  function level2() {
+    function level3() {
+      console.log(x); // "outer"
+    }
+    level3();
+  }
+
+  level2();
+}
+
+level1();
+
+//9 
+function what() { console.log("function"); }
+
+var what; // declaration hoisted (but not assignment)
+
+what(); // still refers to the function
+
+what = function() { console.log("var"); }; // assignment happens later
+
+    </script>
+</body>
+</html>

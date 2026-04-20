@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+//1
+const obj = {
+  name: "JS",
+  sayName: function() {
+    console.log(this.name);
+  }
+};
+
+obj.sayName(); // "JS"
+
+//2
+
+function greet(greeting, punct) {
+  console.log(greeting + this.name + punct);
+}
+
+const user = { name: " Sam" };
+
+greet.call(user, "Hello,", "!");
+
+//3
+
+function sum(a, b, c) {
+  console.log(a + b + c);
+}
+
+sum.apply(null, [1, 2, 3]); // 6
+
+//4
+const person = { name: "Lee" };
+
+function sayName() {
+  console.log(this.name);
+}
+
+const boundFn = sayName.bind(person);
+boundFn(); // "Lee"
+
+//5
+
+const btn = {
+  label: "Click",
+  log() {
+    console.log(this.label);
+  }
+};
+
+setTimeout(btn.log.bind(btn), 1000);
+
+//6
+
+const nums = [4, 9, 2, 15];
+
+const max = Math.max.apply(null, nums);
+console.log(max); // 15
+
+
+//7
+
+function greet(greeting, name) {
+  return greeting + this.title + " " + name;
+}
+
+const obj = { title: "Dr." };
+
+const sayHi = greet.bind(obj, "Hello, ");
+console.log(sayHi("Smith")); // "Hello, Dr. Smith"
+
+//8
+
+const obj = {
+  name: "Outer",
+  run() {
+    const self = this;
+
+    function inner() {
+      console.log(self.name);
+    }
+
+    inner();
+  }
+};
+
+obj.run(); // "Outer"
+
+//9
+
+function add3(a, b, c) { return a + b + c; }
+
+const args = [1, 2, 3];
+
+console.log(add3.call(null, 1, 2, 3)); // 6
+console.log(add3.apply(null, args));   // 6
+
+
+//10
+
+const timer = {
+  name: "Timer",
+  start() {
+    setTimeout(() => console.log(this.name), 100);
+  }
+};
+
+timer.start(); // "Timer"
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+ //1
+ 
+ const debug = true;
+const msg = "Debug info";
+debug && console.log(msg);
+
+//2
+
+const name = null;
+const display = name || "Guest";
+console.log(display); // "Guest"
+
+//3
+
+const count = 0;
+const total = count ?? 10;
+console.log(total); // 0
+
+//4
+
+const user = { name: "Alex" };
+console.log(user?.address?.city); // undefined (no address)
+
+
+//5
+const a = null;
+const b = "fallback";
+console.log(a && "x" || b); // "fallback"
+
+    </script>
+</body>
+</html>
